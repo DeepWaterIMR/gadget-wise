@@ -43,7 +43,7 @@ run_data_loop <- function(model_params, stock_params, fleet_params, out_dir) {
     dplyr::mutate(
       year = .data$startyear,
       month = as.integer(format(as.Date(.data$stationstartdate), "%m")),
-      length = .data$length * 100 # m -> cm
+      length = round(.data$length * 100, 6) # m -> cm; round away 0.58 * 100 = 57.999...
     )
 
   steps <- cumsum(c(0, model_params$step_lengths))

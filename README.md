@@ -3,7 +3,7 @@
 # 🐟 gadget-wise — Build gadget3 models with AI agents
 
 <!-- version -->
-**Version 0.2.0** (2026-11-04)
+**Version 0.2.1** (2026-11-12)
 <!-- /version -->
 
 This repository is part of [Fiskwise](https://github.com/DeepWaterIMR/fiskwise), with its [project hub](https://deepwaterimr.github.io/fiskwise/).
