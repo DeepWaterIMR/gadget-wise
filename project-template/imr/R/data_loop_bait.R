@@ -27,7 +27,14 @@ run_data_loop <- function(model_params, stock_params, fleet_params, out_dir) {
   if (length(BIOTIC_FILTERS) == 0) stop("Set BIOTIC_FILTERS in R/data_loop_bait.R first (one entry per fleet).")
   if (!requireNamespace("duckdb", quietly = TRUE)) stop("BAIT needs the duckdb package")
 
-  db_path <- Sys.getenv("BIOTIC_DUCKDB", file.path("~", "IMR_biotic_BES_database", "bioticexplorer.duckdb"))
+  db_path <- Sys.getenv("BIOTIC_DUCKDB")
+  if (!nzchar(db_path)) {
+    home <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else path.expand("~")
+    db_path <- file.path(home, "Fiskwise_data", "IMR_biotic_BES_database", "bioticexplorer.duckdb")
+    if (!file.exists(db_path)) { # legacy location, before Fiskwise_data
+      db_path <- file.path(home, "IMR_biotic_BES_database", "bioticexplorer.duckdb")
+    }
+  }
   con <- DBI::dbConnect(duckdb::duckdb(), dbdir = path.expand(db_path), read_only = TRUE)
   on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
 
