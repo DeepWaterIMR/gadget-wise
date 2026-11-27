@@ -22,16 +22,28 @@ proj_env <- projection_env(max_project_years, "constant", "harvest-rate-year", o
 catch_props <- fleet_catch_props(optim_fit, end_year - catch_prop_years + 1, end_year)
 interim_total <- if (exists("interim_catch")) interim_catch else sum(catch_props$catch_last) # kg
 
-## Scenarios: named harvest rates. Add the reference-point rates (13_long_term_projections.R) when available
+## Reference points of this run (13_long_term_projections.R). Always read from base_dir, so a
+## ref_points object left from another run cannot supply the trigger.
+rp_file <- file.path(base_dir, "long_term_projections/reference_points.rda")
+rp_env <- new.env()
+if (file.exists(rp_file)) load(rp_file, envir = rp_env)
+ref_points <- rp_env$ref_points
+btrigger <- if (!is.null(ref_points)) ref_points$value[ref_points$name == "MSY Btrigger"] else numeric(0)
+
+## Scenarios: named harvest rates. Add the reference-point rate when available
 if (!exists("st_scenarios")) {
   st_scenarios <- c(zero_catch = 0, setNames(c(0.05, 0.1, 0.15, 0.2), paste0("hr_", c(0.05, 0.1, 0.15, 0.2))))
-  rp_file <- file.path(base_dir, "long_term_projections/reference_points.rda")
-  if (file.exists(rp_file)) {
-    load(rp_file)
+  if (!is.null(ref_points)) {
     st_scenarios <- c(st_scenarios, MSY_advice_rule = ref_points$value[ref_points$name == "HRmsy"])
   }
 }
-btrigger <- if (exists("ref_points")) ref_points$value[ref_points$name == "MSY Btrigger"] else 1
+if (length(btrigger) != 1 || is.na(btrigger)) {
+  if (any(grepl("advice|msy", names(st_scenarios), ignore.case = TRUE))) {
+    stop("No MSY Btrigger in ", rp_file, ": run the long-term projections (13) before an advice-rule scenario.")
+  }
+  message("No MSY Btrigger found: scenarios run as constant harvest rates (trigger 1 kg, never binding).")
+  btrigger <- 1
+}
 
 scenario_fits <- lapply(st_scenarios, function(hr) {
   params <- proj_env$tmb_param |>

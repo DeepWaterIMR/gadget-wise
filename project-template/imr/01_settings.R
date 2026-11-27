@@ -67,8 +67,8 @@ if (!dir.exists(base_dir)) {
 ## Model settings ####
 
 if (reset_model) {
-  cfg_model <- read_yaml_utf8("config.yaml")$MODEL
-  if (is.null(cfg_model)) stop("config.yaml has no MODEL section. See the gadget-new-model skill.")
+  cfg_model <- read_yaml_utf8(config_file)$MODEL
+  if (is.null(cfg_model)) stop(config_file, " has no MODEL section. See the gadget-new-model skill.")
 
   model_params <- list()
   model_params$version <- model_version() # See VERSION, NEWS.md and R/version.R

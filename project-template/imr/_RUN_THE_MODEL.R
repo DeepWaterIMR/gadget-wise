@@ -24,6 +24,7 @@ source("00_run_first.R")
 set_default <- function(name, value) if (!exists(name, envir = globalenv())) assign(name, value, envir = globalenv())
 
 set_default("base_dir", paste0(format(Sys.Date(), "%Y%m%d"), "_model")) # All files and output of this run
+set_default("config_file", "config.yaml") # Model structure (MODEL section). A variant can use its own copy, e.g. "config_M03.yaml"
 set_default("reset_model", TRUE) # TRUE: build and fit from scratch. FALSE: load the model in base_dir (extra analyses, projections)
 set_default("overwrite", TRUE) # If base_dir exists: TRUE overwrites it, FALSE moves it to base_dir_<creation time>
 set_default("reload_data", FALSE) # Run the data-loop (02-0_data_loop.R). FALSE uses data/output/model-input/
@@ -84,7 +85,7 @@ source("04_fleets.R") # Fleets
 source("05_likelihood.R") # Likelihood
 source("06_parameters.R") # R and TMB model, initial parameters and weights
 
-if (reset_model) file.copy(c(dir(pattern = "\\.R$"), "config.yaml"), file.path(base_dir, "scripts"))
+if (reset_model) file.copy(c(dir(pattern = "\\.R$"), config_file), file.path(base_dir, "scripts"))
 
 # Fit the model ####
 

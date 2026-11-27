@@ -11,7 +11,7 @@
 
 run_data_loop <- function(model_params, stock_params, fleet_params, out_dir) {
   if (!requireNamespace("mfdb", quietly = TRUE)) stop("Install mfdb first: install.packages('mfdb')")
-  cfg <- read_yaml_utf8("config.yaml")$MODEL$MFDB
+  cfg <- read_yaml_utf8(get0("config_file", ifnotfound = "config.yaml"))$MODEL$MFDB
   if (is.null(cfg)) stop("Set MODEL$MFDB in config.yaml: db (connection), species, areas, and per fleet sampling_type")
 
   mdb <- mfdb::mfdb(cfg$db)

@@ -38,7 +38,7 @@ run_data_loop <- function(model_params, stock_params, fleet_params, out_dir) {
   con <- DBI::dbConnect(duckdb::duckdb(), dbdir = path.expand(db_path), read_only = TRUE)
   on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
 
-  species <- read_yaml_utf8("config.yaml")$MODEL$BIOTIC_SPECIES # Common name or aphia code in the Biotic database
+  species <- read_yaml_utf8(get0("config_file", ifnotfound = "config.yaml"))$MODEL$BIOTIC_SPECIES # Common name or aphia code in the Biotic database
   if (is.null(species)) stop("Set MODEL$BIOTIC_SPECIES in config.yaml")
 
   # Individual data with station metadata (indall; see the biotic-query skill). NB: commonname is

@@ -14,6 +14,10 @@ profile_start <- if (exists("optim_param")) optim_param else tmb_param
 profile_switch <- grep(glob2rx(profile_parameter), profile_start$switch, value = TRUE)
 if (length(profile_switch) != 1) stop("profile_parameter must match one parameter: ", paste(profile_switch, collapse = ", "))
 
+# Fix the profiled parameter. g3_sensitivity() only keeps values fixed for parameters with
+# optimise = FALSE; otherwise each value is just a starting value and the profile is flat.
+profile_start$optimise[profile_start$switch == profile_switch] <- FALSE
+
 invisible(g3_tmb_adfun(tmb_model, profile_start))
 
 profile_out <- gadgetutils::g3_sensitivity(
