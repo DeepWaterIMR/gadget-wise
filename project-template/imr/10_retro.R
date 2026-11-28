@@ -15,10 +15,17 @@
 
 dir.create(file.path(base_dir, "retro"), showWarnings = FALSE)
 
-## Each peel starts from the initial parameters, with the reweighted weights if available
+## Each peel starts from the full-model estimates when the model has been optimised
+## (08_optimise.R), else from the initial parameters with the reweighted weights if available.
+## Starting at the optimum shortens each fit and makes a peel that wanders off easier to spot.
+retro_start <- init_retro_param
 if (exists("iter_param")) {
-  sw <- intersect(weight_switches(iter_param), init_retro_param$switch)
-  init_retro_param$value[sw] <- iter_param$value[sw]
+  sw <- intersect(weight_switches(iter_param), retro_start$switch)
+  retro_start[sw, "value"] <- iter_param[sw, "value"]
+}
+if (exists("optim_param")) {
+  common <- intersect(retro_start$switch, optim_param$switch)
+  retro_start[common, "value"] <- optim_param[common, "value"]
 }
 
 base_objects <- list(model_params = model_params, time_actions = time_actions, survey_indices = survey_indices)
@@ -29,7 +36,17 @@ truncate_years <- function(x, terminal_year) {
   if (is.data.frame(x) && "year" %in% names(x)) filter(x, year <= terminal_year) else x
 }
 
-retro_models <- lapply(0:retro_peels, function(peel) {
+## Building the peels overwrites global objects (model_params, time_actions, the likelihood data).
+## restore_full_data() puts the full-data objects back, also when a peel fails to build.
+restore_full_data <- function() {
+  model_params <<- base_objects$model_params
+  time_actions <<- base_objects$time_actions
+  survey_indices <<- base_objects$survey_indices
+  list2env(base_data, envir = globalenv())
+  source("05_likelihood.R", local = FALSE)
+}
+
+retro_models <- tryCatch(lapply(0:retro_peels, function(peel) {
   terminal_year <- max(base_objects$model_params$year_range) - peel
   model_params <<- base_objects$model_params
   model_params$peel <<- peel
@@ -45,22 +62,26 @@ retro_models <- lapply(0:retro_peels, function(peel) {
     g3a_report_detail(retro_actions)
   )))
   tpl <- attr(m, "parameter_template")
-  p <- init_retro_param[match(tpl$switch, init_retro_param$switch), ]
+  p <- retro_start[match(tpl$switch, retro_start$switch), ]
   if (anyNA(p$switch)) stop("Retro peel ", peel, " has parameters missing from init_retro_param")
   list(peel = peel, model = m, param = p)
-})
-
-## Restore the full-data objects
-model_params <- base_objects$model_params
-time_actions <- base_objects$time_actions
-survey_indices <- base_objects$survey_indices
-list2env(base_data, envir = globalenv())
-source("05_likelihood.R")
+}), finally = restore_full_data())
 
 retro_list <- parallel::mclapply(retro_models, function(r) {
-  p <- g3_optim(r$model, r$param, use_parscale = TRUE, method = "BFGS", control = list(maxit = maxit))
-  list(peel = r$peel, param = p, fit = g3_fit(r$model, p))
+  try({
+    p <- g3_optim(r$model, r$param, use_parscale = TRUE, method = "BFGS", control = list(maxit = maxit))
+    list(peel = r$peel, param = p, fit = g3_fit(r$model, p))
+  }, silent = TRUE)
 }, mc.cores = min(ncores, length(retro_models)))
+
+## Drop failed peels (mclapply returns errors as try-error objects); the base run must succeed
+failed <- vapply(retro_list, function(k) inherits(k, "try-error") || is.null(k$fit), logical(1))
+if (failed[1]) stop("The unpeeled retro run failed: ", as.character(retro_list[[1]]))
+if (any(failed)) {
+  warning("Retro peels failed and are left out of Mohn's rho: ",
+          paste(vapply(retro_models[failed], function(r) r$peel, numeric(1)), collapse = ", "))
+}
+retro_list <- retro_list[!failed]
 
 save(retro_list, file = file.path(base_dir, "retro/Retro parameters and fit.rda"), compress = "xz")
 

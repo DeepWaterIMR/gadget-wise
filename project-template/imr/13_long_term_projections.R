@@ -7,8 +7,8 @@
 ## recruitment, SSB-dependent below Blim (hockey-stick); the advice has lognormal AR(1) error; the
 ## MSY advice rule cuts the harvest rate below Btrigger. Three scenarios:
 ##   pre        - no advice error, no Btrigger (Flim)
-##   msy_notrig - advice error, no Btrigger (Fmsy, Fp0.5)
-##   msy        - advice error and Btrigger (precautionary check of the advice rule)
+##   msy_notrig - advice error, no Btrigger (Fmsy)
+##   msy        - advice error and Btrigger (Fp.05: the precautionary check of the advice rule)
 ## Many runs: use a server (gadget-run skill).
 ##
 ## Creates: long_term_projections/results_*.rda
@@ -94,11 +94,26 @@ rp_table <- list(
   msy_notrig = summarise_hr(results_msy_notrig),
   msy = summarise_hr(results_msy)
 )
-hr_lim <- rp_table$pre |> filter(ssb_median >= bio_rp$blim) |> pull(hr_target) |> max() # HR giving median SSB = Blim
+# Largest grid harvest rate meeting a condition. Stop, rather than return -Inf, when no rate
+# in harvest_rates meets it: the grid must then start lower.
+max_hr_where <- function(tab, keep, what) {
+  hr <- tab$hr_target[keep]
+  if (length(hr) == 0) {
+    stop("No harvest rate in harvest_rates meets the ", what, " condition; ",
+         "extend the grid to lower harvest rates.", call. = FALSE)
+  }
+  max(hr)
+}
+
+hr_lim <- max_hr_where(rp_table$pre, rp_table$pre$ssb_median >= bio_rp$blim,
+                       "HRlim (median SSB >= Blim)")
 hr_msy <- rp_table$msy_notrig |> slice_max(catch_median, n = 1, with_ties = FALSE) |> pull(hr_target)
-hr_p05 <- rp_table$msy |> filter(p_below_blim <= 0.05) |> pull(hr_target) |> max()
+# HRp.05: the largest harvest rate with at most 5 % probability of SSB < Blim under the
+# advice rule (ICES Fp.05, here as a harvest rate)
+hr_p05 <- max_hr_where(rp_table$msy, rp_table$msy$p_below_blim <= 0.05,
+                       "HRp.05 (P(SSB < Blim) <= 5 %)")
 ref_points <- tibble(
-  name = c("Blim", "Bpa", "MSY Btrigger", "HRlim", "HRmsy (uncapped)", "HRp0.5", "HRmsy"),
+  name = c("Blim", "Bpa", "MSY Btrigger", "HRlim", "HRmsy (uncapped)", "HRp.05", "HRmsy"),
   value = c(bio_rp$blim, bio_rp$bpa, bio_rp$btrigger, hr_lim, hr_msy, hr_p05, min(hr_msy, hr_p05))
 )
 write.csv(ref_points, file.path(outpath, "reference_points.csv"), row.names = FALSE)

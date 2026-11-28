@@ -96,14 +96,38 @@ prepare_catches <- function(model_params, fleet_params, out_dir) {
     warning("No ", src, ": write catches_<Fleet>.csv yourself")
     return(invisible())
   }
-  readr::read_csv(src, show_col_types = FALSE) |>
-    dplyr::filter(.data$year %in% model_params$year_range) |>
+  landings <- readr::read_csv(src, show_col_types = FALSE) |>
+    dplyr::filter(.data$year %in% model_params$year_range)
+
+  # Time steps: use a step column when landings.csv has one. Otherwise annual landings are
+  # split across the model's steps in proportion to step length, which assumes the fishery
+  # is spread evenly over the year; replace it with seasonal landings when they exist.
+  step_len <- model_params$step_lengths %||% 12
+  if (!"step" %in% names(landings)) {
+    if (length(step_len) > 1) {
+      warning("landings.csv has no step column: annual landings are split across the ",
+              length(step_len), " time steps by step length (even fishing through the year)")
+    }
+    landings <- landings |>
+      tidyr::crossing(step = seq_along(step_len)) |>
+      dplyr::mutate(tonnes = .data$tonnes * step_len[.data$step] / sum(step_len))
+  }
+
+  landings |>
     dplyr::group_split(.data$fleet) |>
     lapply(function(x) {
-      x |> dplyr::transmute(year, step = 1, area = names(areas)[1], total_weight = tonnes * 1e3) |>
+      x |>
+        dplyr::transmute(year, step, area = names(areas)[1], total_weight = tonnes * 1e3) |>
         readr::write_csv(file.path(out_dir, paste0("catches_", x$fleet[1], ".csv")))
     })
   invisible()
+}
+
+#' Model time step containing a timing given as a fraction of the year (0-1)
+index_step <- function(timing, step_lengths) {
+  if (is.null(timing) || length(step_lengths) == 1) return(1L)
+  ends <- cumsum(step_lengths) / sum(step_lengths)
+  min(which(ends >= timing - 1e-9))
 }
 
 #' index-wise assessment index to index_<Name>.csv
@@ -116,18 +140,23 @@ prepare_index <- function(model_params, out_dir) {
     }
     idx <- readRDS(src)
     # index-wise handoff (schema 1): observations plus metadata; keep the provenance in the data report
+    timing <- NULL
     if (is.data.frame(idx)) {
       tab <- idx
       value_col <- "weight"
     } else if (identical(idx$schema_version, 1L)) {
       tab <- idx$observations
       value_col <- if (grepl("abundance", idx$metadata$index_type %||% "")) "number" else "weight"
+      timing <- idx$metadata$timing
     } else {
       stop(src, " is neither a data frame nor an index-wise schema 1 handoff")
     }
+    # Model step of the index: MODEL$LIKELIHOOD$indices[[i]]$step if set, else the step that
+    # contains the handoff's timing (fraction of the year), else step 1.
+    step <- si$step %||% index_step(timing, model_params$step_lengths %||% 12)
     tab |>
-      dplyr::transmute(year, step = si$step %||% 1, area = names(areas)[1], !!value_col := .data$est,
-                       lwr = .data$lwr, upr = .data$upr) |>
+      dplyr::transmute(year, step = step, area = names(areas)[1], !!value_col := .data$est,
+                       dplyr::across(dplyr::any_of(c("lwr", "upr")))) |>
       readr::write_csv(file.path(out_dir, paste0("index_", si$name, ".csv")))
   }
   invisible()

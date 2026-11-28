@@ -7,7 +7,9 @@
 ##
 ## Creates: actions, tmb_model, model, tmb_param, init_retro_param
 ##
-## g3_init_val() patterns: "*" matches one name part, "#" a number (year, age), e.g. "*.rec.#".
+## g3_init_val() patterns: "*" matches any characters, dots included ("*.K" matches both
+## "ling.K" and "ling_imm.fleet.K"), "#" a number (year, age), e.g. "*.rec.#". Check what a
+## pattern hits with g3_init_val(tmb_param, pattern, 1) before relying on it.
 ## Every estimated parameter needs bounds; g3l_bounds_penalty() penalises values outside them.
 ##
 ## ---------------------------

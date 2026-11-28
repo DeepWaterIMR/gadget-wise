@@ -1,6 +1,6 @@
 ---
 name: gadget-projections
-description: Project a fitted gadget3 model — long-term stochastic projections over harvest rates for reference points (Blim, Bpa, MSY Btrigger, Flim/HRlim, HRmsy, HRp0.5) with bootstrapped SSB-dependent recruitment and advice error, and short-term projections with interim-year catch and catch scenarios for the advice; harvest control rules (ICES MSY advice rule) with g3_quota. Use when the user asks for reference points, catch options, advice projections, or an HCR/MSE evaluation.
+description: Project a fitted gadget3 model — long-term stochastic projections over harvest rates for reference points (Blim, Bpa, MSY Btrigger, Flim/HRlim, HRmsy, HRp.05) with bootstrapped SSB-dependent recruitment and advice error, and short-term projections with interim-year catch and catch scenarios for the advice; harvest control rules (ICES MSY advice rule) with g3_quota. Use when the user asks for reference points, catch options, advice projections, or an HCR/MSE evaluation.
 ---
 
 <!-- pack-resources:start -->
@@ -26,7 +26,7 @@ of Blim.
   (`g3_quota_hockeystick_blim()`, `R/projection_functions.R`) with lognormal AR(1) advice error
   (`advice_cv`, `advice_rho`); fleet shares from the last `catch_prop_years`; `hr_trials` trials per
   harvest rate with the trial number as seed, so trials share recruitment across rates. Three
-  scenarios: no error/no trigger (HRlim), error/no trigger (HRmsy), error/trigger (HRp0.5 check).
+  scenarios: no error/no trigger (HRlim), error/no trigger (HRmsy), error/trigger (HRp.05 check).
   Writes `long_term_projections/reference_points.csv`.
 - `14_short_term_projections.R` (`run_proj_short_term`): constant recruitment (mean of the pool),
   interim-year catch (status quo or `interim_catch`), scenarios `st_scenarios` (named harvest rates;
@@ -48,7 +48,7 @@ function. The MFRI advice scripts add interim-year fleets and evaluate catch opt
   report which one HR refers to.
 - Recruitment pool: exclude poorly estimated terminal years and a data-free spin-up period.
 - Burn-in: compute statistics over the final `eval_years` only.
-- Enough trials for stable P(SSB < Blim) at HRp0.5 (≥ 100; more near the threshold).
+- Enough trials for stable P(SSB < Blim) at HRp.05 (≥ 100; more near the threshold).
 - Short-term: SSB at the start of the advice year and the year after, catch in the advice year,
   % change vs previous TAC; table in the advice sheet layout.
 - Write the settings (pool, block size, CV, rho, trials, years) into the report.

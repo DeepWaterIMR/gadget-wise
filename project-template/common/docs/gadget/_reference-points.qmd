@@ -18,4 +18,4 @@ if (has_rp) load(rp_file)
 ref_points |> knitr::kable(digits = 3)
 ```
 
-<!-- State the ICES stock type and the basis of Blim, the projection settings (recruitment bootstrap pool and block size, advice error CV and autocorrelation, evaluation years, number of trials), and how HRmsy was capped at HRp0.5. -->
+<!-- State the ICES stock type and the basis of Blim, the projection settings (recruitment bootstrap pool and block size, advice error CV and autocorrelation, evaluation years, number of trials), and how HRmsy was capped at HRp.05. -->
