@@ -24,21 +24,28 @@ links that leave this skill's folder against the source skill there. Use absolut
 
 IMR format, from the project root. Fill placeholders such as `<stock>`, `<project>` and `<base_dir>` with plain names (letters, digits, `_`, `-`, and `/` in paths); never paste user text containing quotes, `$`, `;` or backticks into these commands.
 
+The project's `run_logged.sh` writes `logs/<label>-<timestamp>.log` with the host, commit and
+exit status, and exits with the job's status. It replaces `screen -L -Logfile`, which older
+macOS `screen` versions lack.
+
 ```bash
-mkdir -p logs
-screen -dmS <stock>_run -L -Logfile logs/<base_dir>.log bash -lc 'cd <project> && Rscript -e "source(\"_RUN_THE_MODEL.R\", echo = TRUE)"'
+cd <project>
+screen -dmS <stock>_run ./run_logged.sh <base_dir> Rscript -e 'source("_RUN_THE_MODEL.R", echo = TRUE)'
 ```
 
 Variants without editing the master script:
 
 ```bash
-screen -dmS <stock>_M03 -L -Logfile logs/20261030_model_M03.log bash -lc 'cd <project> && Rscript run_scripts/_RUN_WITH.R "base_dir <- \"20261030_model_M03\"" "run_retro <- TRUE"'
+screen -dmS <stock>_M03 ./run_logged.sh 20261030_model_M03 Rscript run_scripts/_RUN_WITH.R 'base_dir <- "20261030_model_M03"' 'run_retro <- TRUE'
 ```
 
-Icelandic format: `Rscript -e 'source("00-setup/setup.R", echo = TRUE)'` the same way.
+Icelandic format: `./run_logged.sh <label> Rscript -e 'source("00-setup/setup.R", echo = TRUE)'`
+the same way. Without screen: `nohup ./run_logged.sh <label> <command> < /dev/null > /dev/null 2>&1 &`.
+In a project scaffolded before `run_logged.sh` existed, copy it from the pack's
+`project-template/common/`.
 
-On servers whose module system is stripped by screen, prepend `module reload >/dev/null 2>&1;`
-inside `bash -lc`. Tell the user the session name and the log path; reattach with `screen -r <name>`,
+On servers whose module system is stripped by screen, run
+`screen -dmS <name> bash -lc 'module reload >/dev/null 2>&1; ./run_logged.sh <label> <command>'`. Tell the user the session name and the log path; reattach with `screen -r <name>`,
 detach with Ctrl-a d. Do not poll in a loop: check the log when asked or when the run should be done.
 
 ## Caches

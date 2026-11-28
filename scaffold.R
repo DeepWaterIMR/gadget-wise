@@ -31,17 +31,25 @@ GADGET_LAYOUTS <- c("imr", "iceland")
 
 # --- Locate this pack -----------------------------------------------------------------------
 # Order: explicit argument -> ~/.gadget-wise/config.json (written by gadget-install) ->
-# the folder this script was sourced from -> the working directory.
+# ~/.fiskwise/config.json -> the folder this script was sourced from -> the working directory.
 .find_gadget_pack <- function(pack = NULL) {
   valid <- function(p) {
     !is.null(p) && dir.exists(file.path(p, "project-template", "imr")) && dir.exists(file.path(p, "skills"))
   }
   if (valid(pack)) return(normalizePath(pack))
 
-  cfg_json <- path.expand("~/.gadget-wise/config.json")
-  if (file.exists(cfg_json) && requireNamespace("jsonlite", quietly = TRUE)) {
-    p <- tryCatch(jsonlite::read_json(cfg_json)$gadget_wise_path, error = function(e) NULL)
-    if (valid(p)) return(normalizePath(p))
+  if (requireNamespace("jsonlite", quietly = TRUE)) {
+    cfg_json <- path.expand("~/.gadget-wise/config.json")
+    if (file.exists(cfg_json)) {
+      p <- tryCatch(jsonlite::read_json(cfg_json)$gadget_wise_path, error = function(e) NULL)
+      if (valid(p)) return(normalizePath(p))
+    }
+    fiskwise_json <- path.expand("~/.fiskwise/config.json")
+    if (file.exists(fiskwise_json)) {
+      p <- tryCatch(jsonlite::read_json(fiskwise_json)$components[["gadget-wise"]]$path,
+                    error = function(e) NULL)
+      if (valid(p)) return(normalizePath(p))
+    }
   }
 
   for (frame in rev(sys.frames())) {
@@ -86,6 +94,9 @@ GADGET_LAYOUTS <- c("imr", "iceland")
   required <- c("STOCK_CODE", "STOCK_NAME", "STOCK_SLUG", "STOCK_LATIN", "ICES_AREAS", "WORKING_GROUP", "ASSESSMENT_YEAR", "MODEL")
   miss <- setdiff(required, names(cfg))
   if (length(miss)) stop("config.yaml is missing required keys: ", paste(miss, collapse = ", "), call. = FALSE)
+  if (!grepl("^[a-z0-9-]+$", as.character(cfg$STOCK_SLUG))) {
+    stop("STOCK_SLUG must be lower-case kebab-case (a-z, 0-9, -): got '", cfg$STOCK_SLUG, "'", call. = FALSE)
+  }
 
   layout <- cfg$LAYOUT %||% "imr"
   if (!layout %in% GADGET_LAYOUTS) stop("LAYOUT must be one of: ", paste(GADGET_LAYOUTS, collapse = ", "), call. = FALSE)
@@ -192,7 +203,7 @@ scaffold_gadget <- function(config, target, types = GADGET_DOCUMENT_TYPES, pack 
   # gadget model runs and caches stay out of git
   gi_extra <- file.path(target, "gitignore-gadget.txt")
   if (file.exists(gi_extra)) {
-    cat(readLines(gi_extra), sep = "\n", file = file.path(target, ".gitignore"), append = TRUE)
+    cat("", readLines(gi_extra), "", sep = "\n", file = file.path(target, ".gitignore"), append = TRUE)
     unlink(gi_extra)
   }
   if (layout == "iceland") {
@@ -212,6 +223,7 @@ scaffold_gadget <- function(config, target, types = GADGET_DOCUMENT_TYPES, pack 
     "{{FIG_WIDTH_SINGLE}}" = format(round((cfg$FIG_WIDTH_SINGLE_MM %||% 85) / 25.4, 2)),
     "{{TODAY}}" = format(Sys.Date(), "%Y.%m.%d"),
     "{{STOCK_CODE}}" = as.character(cfg$STOCK_CODE),
+    "{{ICES_STOCK_ID}}" = as.character(cfg$ICES_STOCK_ID %||% "[ICES stock ID not set]"),
     "{{STOCK_NAME}}" = as.character(cfg$STOCK_NAME),
     "{{STOCK_NAME_SENTENCE}}" = sentence_case(cfg$STOCK_NAME),
     "{{STOCK_SLUG}}" = as.character(cfg$STOCK_SLUG),

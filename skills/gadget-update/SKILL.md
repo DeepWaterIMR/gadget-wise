@@ -15,7 +15,7 @@ links that leave this skill's folder against the source skill there. Use absolut
 For a managed update use `fiskwise-update`; if this skill was invoked by it, handle only
 gadget-wise-specific work.
 
-1. **Locate**: `gadget_wise_path` in `~/.gadget-wise/config.json`. Missing → run `gadget-install`.
+1. **Locate**: `gadget_wise_path` in `~/.gadget-wise/config.json`, else `components.gadget-wise.path` in `~/.fiskwise/config.json`. Missing → run `gadget-install`.
 2. **Pull**:
    ```bash
    git -C "<gadget_wise_path>" fetch --quiet

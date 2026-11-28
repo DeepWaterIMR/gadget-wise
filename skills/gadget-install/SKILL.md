@@ -47,11 +47,15 @@ in `~/.gadget-wise/config.json` (`scaffold.R` reads it). In managed mode Fiskwis
 Use saved consent (Fiskwise) or ask before installing; respect a project's `renv.lock`.
 
 ```r
-for (p in c("TMB", "gadget3", "tidyverse", "yaml", "cowplot", "pbapply", "ggFishPlots")) {
+for (p in c("TMB", "tidyverse", "yaml", "cowplot", "pbapply")) {
   if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
 }
-for (p in c("gadgetutils", "gadgetplots", "g3experiments")) {
-  if (!requireNamespace(p, quietly = TRUE)) remotes::install_github(paste0("gadget-framework/", p), upgrade = "never")
+# GitHub sources, as in the Fiskwise registry (packages.json)
+github <- c(gadget3 = "gadget-framework/gadget3", gadgetutils = "gadget-framework/gadgetutils",
+            gadgetplots = "gadget-framework/gadgetplots", g3experiments = "gadget-framework/g3experiments",
+            ggFishPlots = "DeepWaterIMR/ggFishPlots")
+for (p in names(github)) {
+  if (!requireNamespace(p, quietly = TRUE)) remotes::install_github(github[[p]], upgrade = "never")
 }
 packageVersion("gadget3")
 ```

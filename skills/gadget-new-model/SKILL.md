@@ -26,7 +26,7 @@ an open question. Never invent answers: authors, data sources and decisions come
 
 **A. Purpose and identity**
 1. Purpose: annual assessment, benchmark candidate, research/ecosystem question, MSE, teaching?
-2. Stock: common and Latin name, stock code (e.g. ICES `cod.27.1-2`), areas, working group, assessment and advice years.
+2. Stock: common and Latin name, ICES short code (`STOCK_CODE`, e.g. `cod`) and full ICES stock code (`ICES_STOCK_ID`, e.g. `cod.27.1-2`), areas, working group, assessment and advice years.
 3. Accountable authors and affiliations (for the documents).
 4. Existing model or assessment to follow or compare with (gadget2, SS3, SAM, SPiCT)?
 

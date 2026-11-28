@@ -29,13 +29,17 @@ lists what it creates.
 
 ## Rules
 
+- **Plan first.** Before changing the model structure, the data-loop filters or the likelihood
+  weights, say what you intend to change and why, and confirm. These changes move the advice.
+- **Code review before a long run.** Runs and renders are slow. Run `/code-review` on changed
+  scripts and chunks before starting one.
 - **Never commit data or model output.** Raw data in `data/source/`, model inputs in
   `data/output/`, runs in `YYYYMMDD_model_*` are gitignored.
 - Change the model **structure** in `config.yaml` and the scripts, the **run** in `_RUN_THE_MODEL.R`
   or with `run_scripts/_RUN_WITH.R`. One run per `base_dir` at a time.
 - After a change that alters results, bump the model version (`bump_version()`, `R/version.R`) and
   describe it in `NEWS.md`.
-- Long runs (reweighting, jitter, retro, projections) go to a server in a screen session with a
-  log in `logs/` (`gadget-run`).
+- Long runs (reweighting, jitter, retro, projections) go to a server in a screen session with
+  `./run_logged.sh` (log in `logs/`; `gadget-run`).
 - Reweight again when the data or the structure change; paste the weights into `06_parameters.R`.
 - Check gadget3 behaviour in the installed source (`gadget3:::` / GitHub), not in gadget2 documentation.

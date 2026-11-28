@@ -24,7 +24,8 @@ FIG_WIDTH_SINGLE_MM: 85
 FIG_WIDTH_DOUBLE_MM: 170
 
 # --- Stock identity (stamped) ------------------------------------------------------
-STOCK_CODE: "syn"
+STOCK_CODE: "syn"                 # ICES short species code, lower case
+ICES_STOCK_ID: "syn.27.1"         # full ICES stock code
 STOCK_NAME: "synthetic cod"
 STOCK_SLUG: "synthetic-cod"
 STOCK_LATIN: "Gadus syntheticus"

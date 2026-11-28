@@ -29,8 +29,11 @@ bootstrap): keep data subsetting in `setup-likelihood.R`.
 
 ## Rules
 
+- **Plan first.** Before changing the model structure, the data or the likelihood weights, say what
+  you intend to change and why, and confirm. These changes move the advice.
+- **Code review before a long run.** Run `/code-review` on changed scripts before starting one.
 - Never commit data, snapshots or model output.
 - Name each model version `model/<NN>-<label>_<setting codes>` (or `model/<wg>_<year>` for an assessment) and keep its `fit.Rdata`.
 - Reweight (`g3_iterative`) after data or structure changes; run diagnostics on `params_final`.
-- Long runs go to a server in a screen session with a log in `logs/` (`gadget-run`).
+- Long runs go to a server in a screen session with `./run_logged.sh` (log in `logs/`; `gadget-run`).
 - Check gadget3 behaviour in the installed source, not in gadget2 documentation.

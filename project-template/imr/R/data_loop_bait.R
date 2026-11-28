@@ -23,19 +23,41 @@ BIOTIC_FILTERS <- list(
   # Comm = list(missiontype = c(1, 2, 3), gear = NULL, area = NULL, months = 1:12)
 )
 
+#' Path to the Biotic DuckDB database
+#'
+#' Order: the `BES_DB_PATH` environment variable (a file, or the folder holding it; the legacy
+#' names `BES_DATABASE_PATH` and `BIOTIC_DUCKDB` are still read), then `bes_db_path` in
+#' `~/.bait/config.json`, then the BAIT default under the shared Fiskwise data folder, then the
+#' legacy location directly in the home folder (installs before `Fiskwise_data`).
+#' @return Character path to `bioticexplorer.duckdb`.
+bes_db_path <- function() {
+  env <- Sys.getenv(c("BES_DB_PATH", "BES_DATABASE_PATH", "BIOTIC_DUCKDB"))
+  env <- env[nzchar(env)]
+  if (length(env)) {
+    path <- path.expand(env[[1]])
+    if (dir.exists(path)) path <- file.path(path, "bioticexplorer.duckdb")
+    return(path)
+  }
+  home <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else path.expand("~")
+  bait_config <- file.path(home, ".bait", "config.json")
+  if (file.exists(bait_config) && requireNamespace("jsonlite", quietly = TRUE)) {
+    configured <- tryCatch(jsonlite::read_json(bait_config)$bes_db_path, error = function(e) NULL)
+    if (is.character(configured) && length(configured) == 1 && nzchar(configured)) {
+      return(path.expand(configured))
+    }
+  }
+  path <- file.path(home, "Fiskwise_data", "IMR_biotic_BES_database", "bioticexplorer.duckdb")
+  if (file.exists(path)) return(path)
+  file.path(home, "IMR_biotic_BES_database", "bioticexplorer.duckdb")
+}
+
 run_data_loop <- function(model_params, stock_params, fleet_params, out_dir) {
   if (length(BIOTIC_FILTERS) == 0) stop("Set BIOTIC_FILTERS in R/data_loop_bait.R first (one entry per fleet).")
   if (!requireNamespace("duckdb", quietly = TRUE)) stop("BAIT needs the duckdb package")
 
-  db_path <- Sys.getenv("BIOTIC_DUCKDB")
-  if (!nzchar(db_path)) {
-    home <- if (.Platform$OS.type == "windows") Sys.getenv("USERPROFILE") else path.expand("~")
-    db_path <- file.path(home, "Fiskwise_data", "IMR_biotic_BES_database", "bioticexplorer.duckdb")
-    if (!file.exists(db_path)) { # legacy location, before Fiskwise_data
-      db_path <- file.path(home, "IMR_biotic_BES_database", "bioticexplorer.duckdb")
-    }
-  }
-  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = path.expand(db_path), read_only = TRUE)
+  db_path <- bes_db_path()
+  if (!file.exists(db_path)) stop("No Biotic database at ", db_path, "; set BES_DB_PATH or run biotic-server-setup")
+  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = db_path, read_only = TRUE)
   on.exit(DBI::dbDisconnect(con, shutdown = TRUE))
 
   species <- read_yaml_utf8(get0("config_file", ifnotfound = "config.yaml"))$MODEL$BIOTIC_SPECIES # Common name or aphia code in the Biotic database
