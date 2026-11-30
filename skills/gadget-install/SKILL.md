@@ -18,7 +18,15 @@ install, use `fiskwise-install` when the user chooses managed lifecycle; if this
 by it, handle only the gadget-wise checks below and leave cloning, registry and skill registration
 to the parent.
 
-## Step 1 — Clone
+## Step 1 — Check dependencies
+
+Related packs, on demand:
+
+- **wise-writing** before the first scaffold (`academic-writing-install`).
+- **BAIT** only for IMR Biotic data (`bait-install`); **index-wise** for sdmTMB survey indices.
+- **mfdb** only if the user's data are in an mfdb database.
+
+## Step 2 — Locate or clone
 
 Reuse an install recorded in `~/.gadget-wise/config.json` (`gadget_wise_path`). Otherwise clone
 beside wise-writing (its parent folder, from `~/.wise-writing/config.json` → `academic_writing_path`)
@@ -28,12 +36,14 @@ or another user-space folder. **Never clone at a filesystem root or a system dir
 git clone https://github.com/DeepWaterIMR/gadget-wise "<path>/gadget-wise"
 ```
 
-## Step 2 — Install the skills globally
+## Step 3 — Install the skills globally
 
 Link each `skills/gadget-*` folder into the agent's user-level skills folder (Claude Code
 `~/.claude/skills/`, Codex `~/.agents/skills/`; other agents: point their instructions at
 `<gadget-wise>/skills/`). Keep a destination symlink that already resolves to the source; move a
 differing entry to a timestamped backup before linking; never touch other packs' entries.
+
+## Step 4 — Record the install
 
 Record the install:
 
@@ -43,7 +53,7 @@ Record the install:
 
 in `~/.gadget-wise/config.json` (`scaffold.R` reads it). In managed mode Fiskwise writes it.
 
-## Step 3 — Toolchain
+## Step 5 — Verify the toolchain
 
 Use saved consent (Fiskwise) or ask before installing; respect a project's `renv.lock`.
 
@@ -68,12 +78,6 @@ Projections in the IMR template need gadget3 with `g3_param_project_bootstrap()`
 A compile failure is a toolchain problem: run wise-writing's `academic-toolchain-setup` (Xcode
 command line tools on macOS, Rtools on Windows). Verify with the synthetic model:
 `Rscript <gadget-wise>/config/validate-scaffold.R` (scaffolds both layouts and compiles them).
-
-## Step 4 — Related packs, on demand
-
-- **wise-writing** before the first scaffold (`academic-writing-install`).
-- **BAIT** only for IMR Biotic data (`bait-install`); **index-wise** for sdmTMB survey indices.
-- **mfdb** only if the user's data are in an mfdb database.
 
 ## Done
 

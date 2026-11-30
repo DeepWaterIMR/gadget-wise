@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: DeepWaterIMR/wise-writing
+          # Pinned to a reviewed commit; move it when wise-writing's scaffold or validators change.
+          ref: 83efb7488ae9693cb8bcd5bbe166f1a0521463e0
           path: wise-writing
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
@@ -27,10 +29,10 @@ jobs:
             any::cowplot
             any::pbapply
             any::remotes
-            github::gadget-framework/gadget3
-            github::gadget-framework/gadgetutils
-            github::gadget-framework/gadgetplots
-            github::gadget-framework/g3experiments
+            github::gadget-framework/gadget3@bae50a63e54b9fa2825c4a1f2b3a1be53cf94a96
+            github::gadget-framework/gadgetutils@3667a2167adecb475bff88a1aaa3bd42e35fdb55
+            github::gadget-framework/gadgetplots@dd58d7f0bb7cb0e8014ad183caead5290df66a59
+            github::gadget-framework/g3experiments@0f796b6eb3711a2ef57046ac5319fa573ca17a25
       - name: Scaffold both layouts and fit the synthetic models
         working-directory: gadget-wise
         run: Rscript config/validate-scaffold.R
