@@ -1,6 +1,7 @@
 ---
 name: gadget-docs
-description: Find the right gadget documentation and tell gadget2 from gadget3 — maps the gadget3 site and articles, gadget3-master (development) docs, gadgetutils/gadgetplots/g3experiments/mfdb pages, the gadget2 user guide, the gadget course, gadget-models examples and publications, with a gadget2→gadget3 glossary. Use when the user asks where something is documented, quotes documentation or a forum snippet, or when a source might be gadget2.
+description: Find the right gadget documentation and tell gadget2 from gadget3 (sites, articles, course, examples, a gadget2-to-gadget3 glossary). Use when asked where something is documented or when a quoted source might be gadget2.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

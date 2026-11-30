@@ -1,6 +1,6 @@
 # gadget3 reference digest (for AI-agent knowledge pack)
 
-- Package: gadget3 0.15-1-999 (DESCRIPTION:4-5, Date 2026-01-12). Maintainer Jamie Lentin; authors Elvarsson, Butler. License GPL-2.
+- Package: gadget3 0.15-1-999 (DESCRIPTION:4-5, Date 2026-01-12); gadget3 has since been released as 1.0-0 and 1.1-0 (1.1-0-999 on GitHub, November 2026); the 0.15-1-999 features cited here shipped in 1.1-0, so re-check a `file:line` citation against the installed source before relying on it. Maintainer Jamie Lentin; authors Elvarsson, Butler. License GPL-2.
 - Source root `S` = `.../gadget3`. All `file:line` cites below are relative to `S` (e.g. `R/stock.R:156`).
 - What it is (paraphrasing DESCRIPTION:11-14): a framework for building marine ecosystem models that generates R or C++ code, which is then optimised with TMB and ordinary R tools; designed principally to reproduce gadget2 models in TMB but extensible beyond gadget2.
 - Core idea: a model = a flat `list` of *actions*. An action = a named list of R formulas (`~`) carrying their own environment. `g3_to_r(actions)` or `g3_to_tmb(actions)` sort/dedupe the steps by name, wrap them in one `while (TRUE)` time loop and emit an R function or C++ (TMB) template. No input-file format exists: the model is an R script (vignettes/introduction-single-stock.Rmd:93).
@@ -1351,7 +1351,7 @@ Shows `g3_param_project()` as random-effect time-series parameters, the likeliho
 
 ### 8.3 NEWS.md breaking changes / features by version (newest first; NEWS has **no dates**; DESCRIPTION Date 2026-01-12 is for 0.15-1-999)
 
-**0.15-1-999 (in development; installed)** -- NEWS.md:1-13
+**0.15-1-999 (in development when this digest was made; released as 1.1-0, after 1.0-0, which accompanied the gadget3 paper)** -- NEWS.md:1-13
 - Fix: `g3_to_r()` converts `type = "LOG"` params to log space when given a *list* of parameters, like the data.frame path.
 - New: `g3_param_project_bootstrap()` (block bootstrap); `from_year_f` / `to_year_f` for dlnorm/dnorm/ar1/logar1 (use mean of existing values instead of lmean/mean/level parameters).
 - **Breaking**: `g3_param_project_ar1()/logar1()` `lastx_f` removed -> `from_year_f/to_year_f` (old nll used a different level in R vs TMB and included projected values); logar1 level now log of arithmetic mean (as dlnorm); ar1 no longer clamps negative levels to 0 for nll.

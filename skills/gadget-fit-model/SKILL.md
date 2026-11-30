@@ -1,6 +1,7 @@
 ---
 name: gadget-fit-model
-description: Fit a gadget3 model — optimise with gadgetutils::g3_optim (BFGS with parscale), run iterative reweighting of likelihood components with g3_iterative (grouping, cv_floor), check convergence, gradients and parameters at bounds, extract the fit with g3_fit and make the HTML summary. Use when the user asks to fit, refit, reweight or re-optimise a gadget3 model, or when a fit fails to converge.
+description: Fit a gadget3 model with g3_optim and iterative reweighting (g3_iterative), check convergence, gradients and bounds, and extract the fit with g3_fit. Use to fit, refit, reweight or re-optimise, or when a fit fails to converge.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

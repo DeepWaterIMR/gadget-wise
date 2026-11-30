@@ -1,6 +1,7 @@
 ---
 name: gadget-run
-description: Run long gadget3 jobs safely — full model runs, reweighting, jitter, retro, leave-out, profiles and projections, and slow Quarto renders — detached in a screen session on a server or locally with a log in logs/, with run variants via _RUN_WITH.R, core and memory limits, and the TMB/R compile caches. Use when a gadget run will take more than a few minutes or must survive a closed session.
+description: Run long gadget3 jobs and slow renders detached with a log (fits, reweighting, jitter, retro, profiles, projections, _RUN_WITH.R variants, core limits). Use when a gadget run takes more than a few minutes or must survive a closed session.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

@@ -1,6 +1,7 @@
 ---
 name: gadget-install
-description: Install or set up gadget-wise for building gadget3 models. Use when the user says 'install gadget-wise', 'install https://github.com/DeepWaterIMR/gadget-wise', 'set up gadget-wise', or first asks to build a gadget3 model and gadget-wise is not installed. Clones the pack, installs its skills globally, and checks the gadget3/TMB toolchain; wise-writing is needed before scaffolding, BAIT only for IMR Biotic data.
+description: Install or set up gadget-wise ("install gadget-wise", "install https://github.com/DeepWaterIMR/gadget-wise"), or when a gadget3 model is requested and the pack is missing. Clones it, registers skills and checks gadget3 and TMB.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->
@@ -60,7 +61,7 @@ for (p in names(github)) {
 packageVersion("gadget3")
 ```
 
-Projections in the IMR template need gadget3 with `g3_param_project_bootstrap()` (GitHub ≥ 0.15-1-999):
+Projections in the IMR template need gadget3 with `g3_param_project_bootstrap()` (≥ 1.1-0, or the GitHub development version):
 `"g3_param_project_bootstrap" %in% getNamespaceExports("gadget3")`; if FALSE, offer
 `remotes::install_github("gadget-framework/gadget3")`.
 

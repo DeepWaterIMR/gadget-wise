@@ -2,7 +2,7 @@
 
 | Package | Install | Needed for |
 |---|---|---|
-| gadget3 | `install.packages("gadget3")` or `remotes::install_github("gadget-framework/gadget3")` | Everything. Projections with `g3_param_project_bootstrap()` need ≥ 0.15-1-999 (GitHub) |
+| gadget3 | `install.packages("gadget3")` or `remotes::install_github("gadget-framework/gadget3")` | Everything. Projections with `g3_param_project_bootstrap()` need ≥ 1.1-0 (CRAN, or the GitHub development version) |
 | TMB | CRAN (needs a C++ compiler: Xcode CLT on macOS, Rtools on Windows) | Compiling models |
 | gadgetutils | `remotes::install_github("gadget-framework/gadgetutils")` | Optimisation, reweighting, diagnostics, `g3_fit` |
 | gadgetplots | `remotes::install_github("gadget-framework/gadgetplots")` | Plots and HTML summaries |

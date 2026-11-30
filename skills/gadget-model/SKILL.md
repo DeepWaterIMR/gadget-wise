@@ -1,6 +1,7 @@
 ---
 name: gadget-model
-description: Explain and apply how gadget3 models work — stocks, sub-stocks, actions and their order within a time step, growth, maturation, recruitment, fleets and selectivity, likelihood components and their data, parameters and the parameter template, compilation to R/TMB, reports, and common pitfalls. Use for any question about gadget3 model structure or code, before writing or reviewing gadget3 code, and for uses beyond stock assessment (multispecies, spatial, tagging, MSE).
+description: Explain how gadget3 models work (stocks, action order, growth, recruitment, fleets, likelihood, parameters, TMB, pitfalls). Use for gadget3 questions and before writing or reviewing gadget3 code; to change a model use gadget-build-model.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

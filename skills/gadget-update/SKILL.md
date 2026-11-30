@@ -1,6 +1,7 @@
 ---
 name: gadget-update
-description: Update gadget-wise to the latest version — git pull the repository and re-sync the gadget-* skills into the global skills folders. Use when the user says 'update gadget-wise', 'pull the latest gadget-wise', or asks for newer gadget3 model templates or skills.
+description: Update gadget-wise with git pull and re-sync the gadget-* skills. Use when the user says "update gadget-wise" or asks for newer gadget3 templates or skills.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

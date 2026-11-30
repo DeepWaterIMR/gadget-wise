@@ -33,7 +33,7 @@ for sdmTMB survey indices; Biotic database refresh is a separate opt-in BAIT act
 2. **Detect the layout** of an existing project (`knowledge/layouts.md`) before editing.
 3. **Check gadget3 behaviour in the installed source** before relying on a signature, default or
    parameter name (`args()`, `gadget3:::fn`, GitHub). The references in
-   `skills/gadget-model/references/` cite file:line for gadget3 0.15-1-999 (October 2026).
+   `skills/gadget-model/references/` cite file:line for gadget3 0.15-1-999 (October 2026). Gadget3 has since been released as 1.0-0 and 1.1-0 (1.1-0-999 on GitHub, November 2026); the 0.15-1-999 features cited here shipped in 1.1-0, so re-check a `file:line` citation against the installed source before relying on it.
 4. **Never mix gadget2 and gadget3** (`knowledge/constraints.md`, `gadget-docs`).
 5. **Follow the hard constraints** in `knowledge/constraints.md`.
 

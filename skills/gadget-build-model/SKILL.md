@@ -1,6 +1,7 @@
 ---
 name: gadget-build-model
-description: Build or modify the structure of a gadget3 model in either folder format — stocks and sub-stocks, growth, maturation, natural mortality, recruitment, initial conditions, fleets and selectivity, likelihood components, parameters, starting values and bounds — then compile and debug until the nll is finite. Use when adding or changing a fleet, survey, stock, likelihood component or parameterisation, or when a model fails to compile or gives NaN/Inf.
+description: Build or change a gadget3 model's structure (stocks, growth, maturation, M, recruitment, fleets, selectivity, likelihood, parameters, bounds) and debug until the nll is finite. Use for structural changes or compile and NaN errors.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

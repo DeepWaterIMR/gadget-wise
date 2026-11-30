@@ -1,6 +1,7 @@
 ---
 name: gadget-diagnostics
-description: Diagnose a fitted gadget3 model — jitter (global optimum), retrospective analysis and Mohn's rho, leave-out of data components, likelihood profiles (natural mortality, catchability, any parameter), residual patterns, parameter uncertainty (sdreport), and comparison of model variants. Use after a fit, when choosing between candidate models in a benchmark, or when the user asks whether a model is stable or which data drive it.
+description: Diagnose a fitted gadget3 model with jitter, retro and Mohn's rho, leave-out, likelihood profiles, residuals, sdreport and variant comparison. Use after a fit, when choosing benchmark candidates, or to judge whether a model is stable.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

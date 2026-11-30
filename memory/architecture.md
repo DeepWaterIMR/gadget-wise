@@ -16,6 +16,6 @@
   `project-template/common/` and the layout folder; `gitignore-gadget.txt` is appended to `.gitignore`.
 - **References**: `skills/gadget-model/references/*.md` and `gadget-docs/references/docs-map.md` are
   source-referenced digests made from the gadget-framework repositories (October 2026, gadget3
-  0.15-1-999, commit 0853fda). Re-check against the source when gadget3 changes.
+  0.15-1-999, commit 0853fda). Re-check against the source when gadget3 changes: gadget3 has since been released as 1.0-0 and 1.1-0 (1.1-0-999 on GitHub, November 2026); the 0.15-1-999 features cited here shipped in 1.1-0, so re-check a `file:line` citation against the installed source before relying on it.
 - **Model versioning in projects** is date-based (`YYYY.MM.DD.N`, `R/version.R`), separate from the
   pack's semantic version.

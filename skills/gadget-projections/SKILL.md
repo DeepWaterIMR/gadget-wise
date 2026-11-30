@@ -1,6 +1,7 @@
 ---
 name: gadget-projections
-description: Project a fitted gadget3 model — long-term stochastic projections over harvest rates for reference points (Blim, Bpa, MSY Btrigger, Flim/HRlim, HRmsy, HRp.05) with bootstrapped SSB-dependent recruitment and advice error, and short-term projections with interim-year catch and catch scenarios for the advice; harvest control rules (ICES MSY advice rule) with g3_quota. Use when the user asks for reference points, catch options, advice projections, or an HCR/MSE evaluation.
+description: Project a fitted gadget3 model for reference points (Blim, Bpa, MSY Btrigger, HRmsy, HRp.05), short-term catch scenarios and harvest control rules with g3_quota. Use for reference points, catch options, or an HCR or MSE evaluation.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

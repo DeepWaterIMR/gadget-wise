@@ -1,6 +1,7 @@
 ---
 name: gadget-compile-data
-description: Compile the data for a gadget3 model — write or run the data-loop (BAIT/IMR Biotic by default, mfdb, or custom), produce the model-input tables (catches, length, age-length and maturity distributions, survey indices, life-history starting values), check sample sizes and timing conventions, and write the data report. Use after a gadget project is scaffolded, when data change, or when the user asks to add a fleet's data or a survey index.
+description: Compile gadget3 input data with a BAIT, mfdb or custom data-loop (catches, length, age-length and maturity data, survey indices, starting values) and write the data report. Use after scaffolding, when data change, or to add a fleet or index.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

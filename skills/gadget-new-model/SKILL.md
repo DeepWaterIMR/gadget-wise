@@ -1,6 +1,7 @@
 ---
 name: gadget-new-model
-description: Start a new gadget3 model for a stock — run the structured questionnaire (purpose, stock, years, time steps, areas, sub-stocks, ages and lengths, fleets and surveys, data per fleet, survey indices, natural mortality, recruitment, data-loop BAIT/mfdb/custom, folder format IMR/Icelandic), confirm a plan, then scaffold the project with scaffold_gadget() from config.yaml. Use when the user says 'set up a gadget model for <stock>', 'start a gadget3 assessment', or 'scaffold a gadget-wise project'.
+description: Start a new gadget3 model for a stock with a questionnaire, a plan and scaffold_gadget() from config.yaml. Use for "set up a gadget model for <stock>", "start a gadget3 assessment" or "scaffold a gadget-wise project".
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->

@@ -1,6 +1,7 @@
 ---
 name: gadget-report
-description: Write the gadget-specific parts of stock assessment, benchmark and advice documents and presentations — model description, data and likelihood, weighting, diagnostics, reference points and projections — as Quarto sections that read the fitted model folder, within wise-writing's report templates and wise-presentations slides. Use when documenting a gadget3 model, writing a benchmark or working-group chapter, or making slides from a gadget model run.
+description: Write the gadget-specific sections of assessment, benchmark and advice documents and slides from a fitted model folder. Use when documenting a gadget3 model; the document itself follows the academic-* skills or make-presentation.
+license: GPL-3.0
 ---
 
 <!-- pack-resources:start -->
