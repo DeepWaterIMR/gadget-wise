@@ -109,15 +109,20 @@ g3a_initial_ageprop <- function(alpha = g3_parameterized("mat_initial_alpha", by
 }
 
 #' @title Sum of squares without the avoid_zero() floor
-#' @description g3l_distribution_sumofsquares() divides each group by avoid_zero(group total), which
-#'   floors totals at ~7e-4. Survey catches can be tiny in model units, which then pushes model
-#'   proportions towards 0 in low-catch groups. This replaces the floor with dif_pmax() at a large
-#'   scale. Named sumofsquares so component names stay cdist_sumofsquares_*.
+#' @description Before gadget3 1.2, g3l_distribution_sumofsquares() divides each group by
+#'   avoid_zero(group total), which floors totals at ~7e-4. Survey catches can be tiny in model units,
+#'   which then pushes model proportions towards 0 in low-catch groups. This replaces the floor with
+#'   dif_pmax() at a large scale. Named sumofsquares so component names stay cdist_sumofsquares_*.
+#'   From gadget3 1.2 the totals use avoid_zero_div(), which is exact, so this does nothing and
+#'   g3l_distribution_sumofsquares() can be used directly.
 sumofsquares <- function(over = c("area", "length"), scale = 1e12) {
   out <- g3l_distribution_sumofsquares(over = over)
   env <- environment(out)
   for (n in c("modelstock__sstotal", "obsstock__sstotal")) {
-    stopifnot(identical(env[[n]][[1]], as.symbol("avoid_zero")))
+    head <- env[[n]][[1]]
+    # gadget3 >= 1.2, avoid_zero_div(): totals are already exact
+    if (identical(head, as.symbol("avoid_zero_div"))) next
+    stopifnot(identical(head, as.symbol("avoid_zero")))
     env[[n]] <- substitute(dif_pmax(x, 0, scale), list(x = env[[n]][[2]], scale = scale))
   }
   out
