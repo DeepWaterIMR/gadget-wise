@@ -28,6 +28,6 @@ and code only — never data**. Contributions from any gadget user are welcome.
 
 ## Gadget-framework improvements
 
-Generic helpers that every gadget user needs (e.g. the Blim-cut hockey-stick quota, a sum of squares
-without the `avoid_zero()` floor) should go upstream to gadgetutils, gadget3 or g3experiments by pull
+Generic helpers that every gadget user needs (e.g. the Blim-cut hockey-stick quota, a retro that
+truncates likelihood data per peel) should go upstream to gadgetutils, gadget3 or g3experiments by pull
 request; the template copies can then shrink.

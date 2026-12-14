@@ -99,9 +99,10 @@ fit <- gadgetutils::g3_fit(tmb_model, fit_params)   # tables for plotting/report
   `rec.scalar`, `init.scalar`, `rec.#`, `init.#` before fitting.
 - Parameters at their bounds after fitting: non-identified (e.g. `rec.scalar` vs index catchability),
   mis-specified, or bounds too tight.
-- `g3l_distribution_sumofsquares()` divides by `avoid_zero(total)` (floor ≈ 7e-4): tiny model
-  catches in some groups get distorted proportions; use a `dif_pmax()` variant (IMR template
-  `sumofsquares()`).
+- Before gadget3 1.2, `g3l_distribution_sumofsquares()` divides by `avoid_zero(total)` (floor ≈ 7e-4):
+  tiny model catches in some groups get distorted proportions; use a `dif_pmax()` variant (IMR
+  template `sumofsquares()`). From 1.2 it divides by the exact total (`avoid_zero_div()`), so the
+  workaround isn't needed.
 - Yearly data without `step` are aggregated over steps; give indices a step.
 - Retro by `retro_years` alone is not enough for `surveyindices_log`: truncate the data per peel.
 - `__renewalnum` reports are not reset on non-renewal steps.

@@ -34,7 +34,8 @@ likelihood_ldist_actions <- lapply(lik$ldist %||% character(0), catchdist, kind 
 likelihood_aldist_actions <- lapply(lik$aldist %||% character(0), catchdist, kind = "aldist")
 
 ## Maturity proportions: proportions within each length group (stock column = imm/mat; partial stock
-## names match the sub-stocks). sumofsquares() avoids the avoid_zero() floor (R/g3_helpers.R)
+## names match the sub-stocks). sumofsquares() avoids the avoid_zero() floor (R/g3_helpers.R); not
+## needed from gadget3 1.2, where g3l_distribution_sumofsquares() divides by the exact total
 likelihood_matp_actions <- if (model_params$two_stocks) {
   lapply(lik$matp %||% character(0), catchdist, kind = "matp", function_f = sumofsquares(over = c("area", "length")))
 } else {
